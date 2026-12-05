@@ -36,6 +36,22 @@ spec:
             - mountPath: "/opt/rh/httpd24/root/var/www/html/mediawiki/LocalSettings.php"
               name: "wiki-config"
               subPath: "LocalSettings.php"
+          env:
+            - name: MW_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: MW_DB_PASSWORD
+            - name: MW_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: MW_SECRET_KEY
+            - name: MW_UPGRADE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: MW_UPGRADE_KEY
           resources: { }
       restartPolicy: Always
       serviceAccountName: ""

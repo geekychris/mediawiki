@@ -62,7 +62,7 @@ $wgDBtype = "mysql";
 $wgDBserver = "db:33060";
 $wgDBname = "wikidatabase";
 $wgDBuser = "root";
-$wgDBpassword = "Passw0rd";
+$wgDBpassword = getenv( "MW_DB_PASSWORD" );
 $wgDBerrorLog = '/var/log/mediawiki/dberror.log';
 
 # MySQL specific settings
@@ -112,14 +112,14 @@ $wgShellLocale = "en_US.utf8";
 # Site language code, should be one of the list in ./languages/data/Names.php
 $wgLanguageCode = "en";
 
-$wgSecretKey = "0bb3bd1ed6d20b48c3462ef8a85bde51ea8b7ff550b6da88a7797e13f04cf64d";
+$wgSecretKey = getenv( "MW_SECRET_KEY" );
 
 # Changing this will log out all existing sessions.
 $wgAuthenticationTokenVersion = "1";
 
 # Site upgrade key. Must be set to a string (default provided) to turn on the
 # web installer while LocalSettings.php is in place
-$wgUpgradeKey = "1e014d2a10616706";
+$wgUpgradeKey = getenv( "MW_UPGRADE_KEY" );
 
 ## For attaching licensing metadata to pages, and displaying an
 ## appropriate copyright notice / icon. GNU Free Documentation
