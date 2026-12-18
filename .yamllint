@@ -1,0 +1,13 @@
+extends: default
+rules:
+  line-length: disable
+  document-start: disable
+  trailing-spaces: disable
+  truthy:
+    check-keys: false
+  indentation: disable
+  empty-lines:
+    max: 5
+    max-end: 5
+  braces:
+    max-spaces-inside: 1

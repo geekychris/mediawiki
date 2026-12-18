@@ -1,0 +1,25 @@
+# MWIKI-2: this repo is deployment config (YAML, shell, SQL); the build checks it as config.
+steps:
+  - name: install-tools
+    run: ci/install-tools.sh
+  - name: yamllint
+    run: |
+      export PATH="$PWD/.ci-tools/bin:$PATH"
+      yamllint -c .yamllint k8 .github
+  - name: kustomize-kubeconform
+    run: |
+      export PATH="$PWD/.ci-tools/bin:$PATH"
+      kustomize build k8/base | kubeconform -strict -summary -
+  - name: kubeconform-manifests
+    run: |
+      export PATH="$PWD/.ci-tools/bin:$PATH"
+      kubeconform -strict -summary k8/base/mypod.yaml k8/base/namespace.yaml
+  - name: shellcheck
+    run: |
+      export PATH="$PWD/.ci-tools/bin:$PATH"
+      shellcheck --shell=bash -e SC2148 -e SC1087 k8/base/createconfigmap.sh dockerimages/*/build.sh tests/*.sh
+  - name: no-committed-secrets
+    run: bash tests/test_no_committed_secrets.sh
+  - name: php-lint
+    run: |
+      if command -v php >/dev/null; then php -l k8/base/LocalSettings.php; else echo "php not on image: skipped"; fi

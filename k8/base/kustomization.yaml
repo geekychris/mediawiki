@@ -8,7 +8,6 @@ resources:
 - db-deployment.yaml
 - db-service.yaml
 - env-configmap.yaml
-- kustomization.yaml
 - mediawiki-deployment.yaml
 - mediawiki-service.yaml
 - wikinetwork-networkpolicy.yaml
