@@ -1,0 +1,14 @@
+# MWIKI-2: this repo is deployment config (YAML, shell, SQL); the build checks it as config.
+stack: generic
+commands:
+  build: >-
+    ci/install-tools.sh &&
+    export PATH="$PWD/.ci-tools/bin:$PATH" &&
+    yamllint -c .yamllint k8 .github &&
+    kustomize build k8/base | kubeconform -strict -summary - &&
+    kubeconform -strict -summary k8/base/mypod.yaml k8/base/namespace.yaml
+  test: >-
+    ci/install-tools.sh &&
+    export PATH="$PWD/.ci-tools/bin:$PATH" &&
+    shellcheck --shell=bash -e SC2148 -e SC1087 k8/base/createconfigmap.sh dockerimages/*/build.sh tests/*.sh &&
+    bash tests/test_no_committed_secrets.sh

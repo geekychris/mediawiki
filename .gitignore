@@ -1,3 +1,4 @@
 k8/base/secret.yaml
 *.secret.yaml
 .env
+.ci-tools/
